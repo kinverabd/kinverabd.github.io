@@ -116,7 +116,17 @@
   .sec-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
   .sec-head h2{margin-top:10px;font-size:clamp(28px,3.6vw,38px);font-weight:700;letter-spacing:-.8px;line-height:1.2}
   .sec-head .spacer{flex:1}
-  .checked{color:var(--mut);font-size:14.5px;margin-bottom:34px}
+  .checked{color:var(--mut);font-size:14.5px;margin-bottom:22px}
+  .toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:30px}
+  .budgets{display:flex;gap:8px;flex-wrap:wrap}
+  .budgets button{background:#fff;border:1.5px solid var(--line);border-radius:999px;
+    padding:9px 17px;font-weight:700;font-size:14.5px;color:var(--ink);transition:.15s}
+  .budgets button:hover{border-color:var(--violet);color:var(--violet)}
+  .budgets button.on{background:var(--violet);border-color:var(--violet);color:#fff}
+  .sort{margin-left:auto;display:flex;align-items:center;gap:9px;font-weight:700;font-size:14.5px;color:var(--mut)}
+  .sort select{font-family:inherit;font-weight:700;font-size:14.5px;color:var(--ink);background:#fff;
+    border:1.5px solid var(--line);border-radius:9px;padding:10px 12px;cursor:pointer}
+  .sort select:focus{border-color:var(--violet);outline:0}
   .filter-pill{display:none;align-items:center;gap:9px;background:var(--violet);color:#fff;border:0;
     border-radius:9px;padding:10px 18px;font-size:14.5px;font-weight:700}
   .filter-pill.show{display:inline-flex}
@@ -128,8 +138,8 @@
   .deal .pic img{width:100%;aspect-ratio:16/11;object-fit:contain;padding:14px}
   .deal .body{padding:20px 20px 22px;display:flex;flex-direction:column;flex:1;border-top:1px solid var(--line)}
   .deal h3{font-size:18.5px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
-  .deal .price{margin-top:8px;margin-bottom:20px;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.3px}
-  .deal .price span{color:var(--mut);font-size:13.5px;font-weight:600;margin-left:8px;letter-spacing:0}
+  .deal .price{margin-top:8px;color:var(--ink);font-size:19px;font-weight:700;letter-spacing:-.3px}
+  .deal .meta{margin-top:5px;margin-bottom:20px;color:var(--mut);font-size:13px;font-weight:600}
   .deal .go{margin-top:auto;width:100%;background:var(--violet);color:#fff;border-radius:9px;padding:13px 17px;
     font-weight:700;font-size:15.5px;text-align:center;text-decoration:none}
   .deal .go:hover{background:var(--violet-d)}
@@ -142,6 +152,23 @@
   .tip .n{font-family:Archivo,sans-serif;font-weight:800;font-size:15px;color:var(--violet)}
   .tip h3{margin-top:12px;font-size:19.5px;font-weight:700;letter-spacing:-.2px}
   .tip p{margin-top:10px;color:#3d4659;font-size:15.5px}
+  .guides{margin-top:54px}
+  .guides h3.sub,.faq h2{font-size:clamp(23px,3vw,30px);font-weight:700;letter-spacing:-.6px}
+  .guides .lead{margin-top:8px;color:var(--mut);font-size:15.5px}
+  .acc{margin-top:24px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  .acc details+details{border-top:1px solid var(--line)}
+  .acc summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:14px;
+    padding:20px 24px;font-weight:700;font-size:17px;letter-spacing:-.2px}
+  .acc summary::-webkit-details-marker{display:none}
+  .acc summary:hover{color:var(--violet)}
+  .acc summary .plus{margin-left:auto;flex:none;width:30px;height:30px;border-radius:50%;
+    background:var(--lav);color:var(--violet);display:grid;place-items:center;
+    font-size:19px;font-weight:600;line-height:1;transition:transform .18s}
+  .acc details[open] summary{color:var(--violet)}
+  .acc details[open] summary .plus{transform:rotate(45deg)}
+  .acc .ans{padding:0 24px 24px;color:#3d4659;font-size:15.5px;max-width:52em}
+  .acc .ans p+p{margin-top:9px}
+  .acc .ans ul{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
   .follow{background:linear-gradient(120deg,#5a4ff3,#7c5cf6);border-radius:20px;text-align:center;padding:72px 28px;color:#fff}
   .follow h2{font-size:clamp(28px,3.6vw,38px);font-weight:700;letter-spacing:-.8px}
   .follow p{margin-top:14px;color:#d8d2ff;font-size:16.5px}
@@ -199,6 +226,10 @@
     .deals,.tips,.pages{grid-template-columns:1fr}
     .btns .btn{flex:1;padding:15px 14px}
     .social{width:100%;justify-content:center}
+    .sort{margin-left:0;width:100%}
+    .sort select{flex:1}
+    .acc summary{padding:18px;font-size:16px}
+    .acc .ans{padding:0 18px 20px}
     .foot{grid-template-columns:1fr}
     .foot-bottom .right{margin-left:0}
   }
@@ -236,6 +267,7 @@
           <a href="#about" role="menuitem"><span><b>About</b><small>Kinvera BD কী</small></span></a>
           <a href="#disclosure" role="menuitem"><span><b>Disclosure</b><small>লিংক আর কমিশন</small></span></a>
           <a href="#privacy" role="menuitem"><span><b>Privacy</b><small>আপনার তথ্য</small></span></a>
+          <a href="#faq" role="menuitem"><span><b>FAQ</b><small>সাধারণ প্রশ্ন</small></span></a>
           <a href="#follow" role="menuitem"><span><b>Facebook · Instagram</b><small>@kinverabd</small></span></a>
         </div>
       </div>
@@ -266,6 +298,7 @@
         <a href="#disclosure">Disclosure</a>
         <a href="#privacy">Privacy</a>
         <a href="#tips">গাইড</a>
+        <a href="#faq">FAQ</a>
       </div>
     </nav>
   </div></div>
@@ -292,6 +325,21 @@
       <button type="button" class="filter-pill" id="filterPill"></button>
     </div>
     <p class="checked">দাম যাচাই করা হয়েছে ২২ ডিসেম্বর ২০২৬, দোকানের নিজের পেজ থেকে। দাম বদলাতে পারে — কেনার আগে দোকানের পেজে শেষ দামটা দেখে নিন।</p>
+    <div class="toolbar">
+      <div class="budgets" id="budgets" role="group" aria-label="বাজেট অনুযায়ী">
+        <button type="button" data-budget="all" class="on" aria-pressed="true">সব</button>
+        <button type="button" data-budget="low" aria-pressed="false">১,০০০ টাকার নিচে</button>
+        <button type="button" data-budget="mid" aria-pressed="false">১,০০০–৩,০০০</button>
+        <button type="button" data-budget="high" aria-pressed="false">৩,০০০+</button>
+      </div>
+      <label class="sort">দাম
+        <select id="sortSel" aria-label="দাম অনুযায়ী সাজান">
+          <option value="default">বাছাই করা ক্রমে</option>
+          <option value="low">কম থেকে বেশি</option>
+          <option value="high">বেশি থেকে কম</option>
+        </select>
+      </label>
+    </div>
     <div class="deals" id="dealGrid"></div>
     <div class="empty" id="dealEmpty">এই খোঁজে কিছু পাওয়া যায়নি। <button type="button" data-reset>সব gadget দেখান</button></div>
   </div></section>
@@ -306,6 +354,56 @@
         <p>এখানকার দাম যাচাইয়ের দিনের। অর্ডারের আগে দোকানের পেজে দাম আর ডেলিভারি চার্জ মিলিয়ে নিন।</p></article>
       <article class="tip"><span class="n">03</span><h3>কাজ অনুযায়ী বাছুন</h3>
         <p>সবচেয়ে দামিটাই সেরা নয়। আপনার কাজে যেটুকু লাগবে, বাজেটের মধ্যে সেটাই বাছুন — বাড়তি ফিচারে টাকা নষ্ট নয়।</p></article>
+    </div>
+    <div class="guides">
+      <h3 class="sub">ছোট গাইড</h3>
+      <p class="lead">কেনার আগে দুই মিনিট পড়ে নিন — ভুল কেনা কমবে।</p>
+      <div class="acc">
+        <details><summary>১,০০০ টাকার নিচে earbuds কেনার ৩টা ভুল<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="ans"><ul>
+            <li><b>শুধু বড় ব্যাটারির সংখ্যা দেখা:</b> caseসহ মোট সময় আর একবারে কতক্ষণ চলে — দুটো আলাদা হিসাব। দুটোই দেখুন।</li>
+            <li><b>ওয়ারেন্টি না দেখা:</b> এই দামে এক পাশের শব্দ বন্ধ হওয়া সবচেয়ে সাধারণ সমস্যা। ওয়ারেন্টি না থাকলে সস্তাটা শেষে দামি পড়ে।</li>
+            <li><b>কানে ফিট হবে কিনা না ভাবা:</b> ছোট/বড় ear-tip সঙ্গে আছে কিনা দেখুন — ফিট না হলে bassও পাবেন না, কানেও ব্যথা হবে।</li>
+            <li>এই বাজেটে ANC আশা করবেন না; পরিষ্কার শব্দ আর ভালো ফিট — এই দুটো পেলেই টাকা উসুল।</li>
+          </ul></div></details>
+        <details><summary>Power bank-এর mAh হিসাব সহজ করে<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="ans"><ul>
+            <li>10,000mAh power bank দিয়ে 5,000mAh ফোন পুরো দুইবার চার্জ হয় না — রূপান্তরে কিছু শক্তি নষ্ট হয়, বাস্তবে দেড়বারের মতো ধরে রাখুন।</li>
+            <li>20,000mAh হলে মোটামুটি তিনবারের কাছাকাছি পাবেন, তবে ওজনও প্রায় দ্বিগুণ — প্রতিদিন ব্যাগে রাখলে 10,000mAh-ই আরামদায়ক।</li>
+            <li>দ্রুত চার্জ চাইলে শুধু mAh নয়, Watt দেখুন: 22.5W বা তার বেশি হলে ফোন তাড়াতাড়ি চার্জ হবে, যদি ফোনও সেটা নিতে পারে।</li>
+            <li>কেবল সঙ্গে বিল্ট-ইন থাকলে আলাদা কেবল বয়ে বেড়াতে হয় না — ছোট সুবিধা, কিন্তু প্রতিদিন কাজে লাগে।</li>
+          </ul></div></details>
+        <details><summary>Smartwatch-এর কোন feature আসলে কাজের<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="ans"><ul>
+            <li><b>কাজের:</b> কল/নোটিফিকেশন দেখা, ঘুম আর হাঁটার হিসাব, পানি-প্রতিরোধ (IP68 হলে বৃষ্টি/ঘামে নিশ্চিন্ত)।</li>
+            <li><b>আধা-কাজের:</b> SpO2 আর হার্ট-রেট — মোটামুটি ধারণা দেয়, কিন্তু এগুলো মেডিকেল যন্ত্র নয়, রোগের সিদ্ধান্ত এতে নেবেন না।</li>
+            <li><b>শুধু বিজ্ঞাপন:</b> শত শত sport mode — বেশিরভাগ মানুষ ব্যবহার করে ৩-৪টা। সংখ্যা দেখে দাম দেবেন না।</li>
+            <li>AMOLED স্ক্রিন রোদে পরিষ্কার দেখা যায়; ব্যাটারি কতদিন যাবে সেটা স্ক্রিনের ধরনের ওপর অনেকটা নির্ভর করে — দুটো মিলিয়ে দেখুন।</li>
+          </ul></div></details>
+        <details><summary>Router-এর antenna বেশি মানেই ভালো না<span class="plus" aria-hidden="true">+</span></summary>
+          <div class="ans"><ul>
+            <li>Antenna-র সংখ্যা দিয়ে গতি বাড়ে না; গতি নির্ভর করে router-এর স্ট্যান্ডার্ড আর আপনার ইন্টারনেট লাইনের ওপর।</li>
+            <li>বাসা বড় হলে বা দেয়াল বেশি হলে dual-band (2.4GHz + 5GHz) কাজে দেয়: দূরে 2.4GHz, কাছে দ্রুত 5GHz।</li>
+            <li>ছোট ফ্ল্যাটে এক রুমের জন্য দামি router লাগে না — সঠিক জায়গায় (বাসার মাঝামাঝি, উঁচুতে) রাখলেই সিগন্যাল অনেক ভালো হয়।</li>
+            <li>কেনার আগে দেখুন আপনার লাইন কত Mbps — লাইনই ধীর হলে কোনো router-ই গতি বাড়াতে পারবে না।</li>
+          </ul></div></details>
+      </div>
+    </div>
+  </div></section>
+  <section id="faq" style="padding-top:0"><div class="wrap faq">
+    <span class="eyebrow">FAQ</span>
+    <h2 style="margin-top:10px">সাধারণ প্রশ্ন</h2>
+    <div class="acc">
+      <details><summary>আপনারা কি বিক্রেতা?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>না, Kinvera BD বিক্রেতা নয়। আমরা কম দামে সেরা gadget খুঁজে দাম যাচাই করে দোকানের লিংক দিই। Buy Now চাপলে আপনি সরাসরি দোকানের (retailer) ওয়েবসাইটে যাবেন, কেনাকাটা সেখান থেকেই হবে।</p></div></details>
+      <details><summary>ডেলিভারি ও ওয়ারেন্টি কে দেবে?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>ডেলিভারি, পেমেন্ট আর ওয়ারেন্টি — সবই দোকানের দায়িত্ব, তাদের নিয়ম অনুযায়ী। কেনার আগে দোকানের পেজে ডেলিভারি চার্জ আর ওয়ারেন্টি কতদিন, সেটা পড়ে নিন।</p></div></details>
+      <details><summary>দাম কি সবসময় এক থাকবে?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>না, দাম বদলাতে পারে। প্রতিটা card-এ দাম যাচাইয়ের তারিখ দেওয়া আছে — সেদিনের দামই দেখানো হয়। অর্ডারের আগে দোকানের পেজে শেষ দামটা মিলিয়ে নিন।</p></div></details>
+      <details><summary>কিনলে আপনারা কি টাকা পান?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>আমাদের লিংক থেকে কিনলে দোকান আমাদের সামান্য কমিশন দিতে পারে। এতে আপনার দাম এক টাকাও বাড়ে না — দোকানের পেজে যে দাম, সেটাই দেবেন।</p></div></details>
+      <details><summary>কোনটা কিনবো বুঝতে না পারলে?<span class="plus" aria-hidden="true">+</span></summary>
+        <div class="ans"><p>আগে বাজেট ঠিক করুন, তারপর উপরের বাজেট বোতাম আর Category দিয়ে ছোট তালিকা বানান। উপরের ছোট গাইডগুলো পড়লে কোন feature আপনার আসলে লাগবে, সেটা পরিষ্কার হবে। তবু দ্বিধা থাকলে Facebook Page-এ মেসেজ করুন।</p></div></details>
     </div>
   </div></section>
   <section id="follow" style="padding-top:0"><div class="wrap">
@@ -359,6 +457,7 @@
       <li><a href="#about">About</a></li>
       <li><a href="#disclosure">Disclosure</a></li>
       <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#faq">FAQ</a></li>
     </ul></div>
     <div><h4>ছোট্ট করে জানিয়ে রাখি</h4>
       <p class="disclosure">Kinvera BD বিক্রেতা নয় — কেনাকাটা retailer-এর কাছ থেকে। আমাদের লিংক থেকে কিনলে আমরা সামান্য কমিশন পেতে পারি, ক্রেতার দাম বাড়ে না। দাম যাচাই: ২২ ডিসেম্বর ২০২৬; কেনার আগে দোকানের পেজে শেষ দাম দেখে নিন।</p>
@@ -391,7 +490,14 @@
     {cat:'home',title:'YAGE YG-T119C Rechargeable Table Lamp',price:'৳৮২০',shop:'Star Tech',img:'yage-yg-t119c-rechargeable-table-lamp.jpg',alt:'YAGE YG-T119C টেবিল ল্যাম্প',url:'https://www.startech.com.bd/yage-yg-t119c-table-lamp',keys:'yage lamp ল্যাম্প table light home বাসা'}
   ];
   var $=function(id){return document.getElementById(id)};
-  var activeCat=null,query='';
+  var activeCat=null,query='',budget='all',sortBy='default';
+  var BN={'০':'0','১':'1','২':'2','৩':'3','৪':'4','৫':'5','৬':'6','৭':'7','৮':'8','৯':'9'};
+  function priceNum(d){return parseInt(d.price.replace(/[০-৯]/g,function(c){return BN[c]}).replace(/[^0-9]/g,''),10)||0}
+  function inBudget(d){var n=priceNum(d);
+    if(budget==='low')return n<1000;
+    if(budget==='mid')return n>=1000&&n<=3000;
+    if(budget==='high')return n>3000;
+    return true}
   function catName(id){for(var i=0;i<CATS.length;i++)if(CATS[i].id===id)return CATS[i].name;return ''}
   function icon(c){return '<svg viewBox="0 0 24 24" fill="none" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">'+c.svg+'</svg>'}
   var drops=Array.prototype.slice.call(document.querySelectorAll('[data-dropdown]'));
@@ -415,8 +521,7 @@
     var o=mobile.classList.toggle('open');burger.setAttribute('aria-expanded',o?'true':'false')});
   Array.prototype.forEach.call(mobile.querySelectorAll('a'),function(a){a.addEventListener('click',closeMobile)});
   function pickCat(id){
-    activeCat=id;query='';
-    Array.prototype.forEach.call(document.querySelectorAll('[data-search] input'),function(i){i.value=''});
+    activeCat=id;
     closeDrops(null);closeMobile();render();
     $('deals').scrollIntoView({behavior:'smooth'});
   }
@@ -437,33 +542,50 @@
     $('dealTitle').textContent=activeCat?catName(activeCat):'বাছাই করা gadget';
     var deals=DEALS.filter(function(d){
       if(activeCat&&d.cat!==activeCat)return false;
+      if(!inBudget(d))return false;
       if(!q)return true;
       return (d.title+' '+d.keys+' '+catName(d.cat)+' '+d.shop).toLowerCase().indexOf(q)!==-1;
     });
+    if(sortBy==='low')deals.sort(function(a,b){return priceNum(a)-priceNum(b)});
+    if(sortBy==='high')deals.sort(function(a,b){return priceNum(b)-priceNum(a)});
     $('dealGrid').innerHTML='';
     deals.forEach(function(d){
       var a=document.createElement('article');a.className='deal';
       a.innerHTML='<div class="pic"><img src="'+d.img+'" alt="'+d.alt+'" loading="lazy"></div>'
         +'<div class="body"><h3>'+d.title+'</h3>'
-        +'<p class="price">'+d.price+'<span>'+d.shop+'</span></p>'
+        +'<p class="price">'+d.price+'</p>'
+        +'<p class="meta">'+d.shop+' · দাম যাচাই: ২২ ডিসেম্বর ২০২৬</p>'
         +'<a class="go" href="'+d.url+'" target="_blank" rel="noopener">Buy Now</a></div>';
       $('dealGrid').appendChild(a);
     });
     $('dealEmpty').classList.toggle('show',deals.length===0);
     $('dealGrid').style.display=deals.length?'':'none';
-    var label=activeCat?catName(activeCat):(q?'“'+query.trim()+'”':'');
+    var parts=[];
+    if(activeCat)parts.push(catName(activeCat));
+    if(q)parts.push('“'+query.trim()+'”');
+    var label=parts.join(' · ');
     var pill=$('filterPill');
     if(label){pill.innerHTML=label+' <i aria-hidden="true">×</i>';pill.classList.add('show');
       pill.setAttribute('aria-label','ফিল্টার সরান: '+label)}
     else pill.classList.remove('show');
   }
-  function clearAll(){activeCat=null;query='';
+  function clearAll(){activeCat=null;query='';budget='all';sortBy='default';
+    $('sortSel').value='default';syncBudgets();
     Array.prototype.forEach.call(document.querySelectorAll('[data-search] input'),function(i){i.value=''});render()}
+  function syncBudgets(){
+    Array.prototype.forEach.call($('budgets').querySelectorAll('button'),function(b){
+      var on=b.getAttribute('data-budget')===budget;
+      b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+  Array.prototype.forEach.call($('budgets').querySelectorAll('button'),function(b){
+    b.addEventListener('click',function(){budget=b.getAttribute('data-budget');syncBudgets();render()})});
+  $('sortSel').addEventListener('change',function(){sortBy=this.value;render()});
   $('filterPill').addEventListener('click',clearAll);
   Array.prototype.forEach.call(document.querySelectorAll('[data-reset]'),function(b){b.addEventListener('click',clearAll)});
   Array.prototype.forEach.call(document.querySelectorAll('[data-search]'),function(f){
-    f.addEventListener('submit',function(e){e.preventDefault();activeCat=null;
-      query=f.querySelector('input').value;closeMobile();render();
+    f.addEventListener('submit',function(e){e.preventDefault();
+      query=f.querySelector('input').value;
+      Array.prototype.forEach.call(document.querySelectorAll('[data-search] input'),function(i){i.value=query});
+      closeMobile();render();
       $('deals').scrollIntoView({behavior:'smooth'})})});
   render();
 })();
